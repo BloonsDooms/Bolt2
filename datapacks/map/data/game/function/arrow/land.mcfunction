@@ -1,9 +1,5 @@
 tag @s[x=233.0,y=-80,z=-266.9,dx=30,dy=60,dz=-25] add range_arrow
 
-
-execute if entity @s[nbt={inBlockState:{id:"minecraft:target"}}] run say I hit a proper blockstate!
-execute if entity @s[nbt={inBlockState:"minecraft:target"}] run say I hit a string!
-
 execute if entity @s[nbt={inBlockState:{id:"minecraft:gravel"}}] on origin run tag @s add arrow_hit
 # REWORK
 execute if entity @s[tag=range_arrow,nbt={inBlockState:{id:"minecraft:target"}}] run function game:arrow/target_hit_range
