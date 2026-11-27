@@ -134,9 +134,9 @@ execute if score .tmi .data matches 0 if score .mode .data = .1 .num run execute
 
 # mod(kills, 15)
 scoreboard players operation @s t = @s kills
-scoreboard players operation @s t %= .15Kills .stats
+scoreboard players operation @s t %= .15 .num
 
-execute if score .tmi .data matches 0 if score .mode .data = .1 .num if score @s t matches 1 if score @s kills matches 15.. run tellraw @a [{"selector":"@s"},{"text":" reached ","color":"white"},{"score":{"name":"@s","objective":"kills",},"color":"yellow"},{"text":" KIILS","color":"yellow"}]
+execute if score .tmi .data matches 0 if score .mode .data = .1 .num if score @s t matches 0 if score @s kills matches 15.. run tellraw @a [{"selector":"@s"},{"text":" reached ","color":"white"},{"score":{"name":"@s","objective":"kills",},"color":"yellow"},{"text":" KIILS","color":"yellow"}]
 
 execute as @a[scores={kill=1..}] at @s run function game:player/kill
 

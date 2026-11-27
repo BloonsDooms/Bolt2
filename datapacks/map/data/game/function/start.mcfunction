@@ -233,7 +233,6 @@ scoreboard players set .1Kills .stats 1
 scoreboard players set .2Kills .stats 3
 scoreboard players set .3Kills .stats 5
 scoreboard players set .4Kills .stats 7
-scoreboard players set .15Kills .stats 15
 
 #
 scoreboard players set .BoostKills .stats 9999
