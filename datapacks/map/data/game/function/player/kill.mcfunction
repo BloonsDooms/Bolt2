@@ -125,12 +125,18 @@ execute if score .tmi .data matches 0 if score .mode .data = .1 .num run execute
 execute if score .tmi .data matches 0 if score .mode .data = .1 .num run execute as @s[scores={killStreak=7}] run tellraw @a [{"selector":"@s"},{"text":" on","color":"white"},{"text":" 7 KILL STREAK","color":"gold"}]
 execute if score .tmi .data matches 0 if score .mode .data = .1 .num run execute as @s[scores={killStreak=10}] run tellraw @a [{"selector":"@s"},{"text":" on","color":"white"},{"text":" !10! KILL STREAK","color":"gold"}]
 
-execute if score .tmi .data matches 0 if score .mode .data = .1 .num run execute as @s[scores={kills=15}] run tellraw @a [{"selector":"@s"},{"text":" reached","color":"white"},{"text":" 15 KILLS","color":"yellow"}]
-execute if score .tmi .data matches 0 if score .mode .data = .1 .num run execute as @s[scores={kills=30}] run tellraw @a [{"selector":"@s"},{"text":" reached","color":"white"},{"text":" 30 KILLS","color":"yellow"}]
-execute if score .tmi .data matches 0 if score .mode .data = .1 .num run execute as @s[scores={kills=45}] run tellraw @a [{"selector":"@s"},{"text":" reached","color":"white"},{"text":" 45 KILLS","color":"yellow"}]
-execute if score .tmi .data matches 0 if score .mode .data = .1 .num run execute as @s[scores={kills=60}] run tellraw @a [{"selector":"@s"},{"text":" reached","color":"white"},{"text":" 60 KILLS","color":"yellow"}]
-execute if score .tmi .data matches 0 if score .mode .data = .1 .num run execute as @s[scores={kills=75}] run tellraw @a [{"selector":"@s"},{"text":" reached","color":"white"},{"text":" 75 KILLS","color":"yellow"}]
-execute if score .tmi .data matches 0 if score .mode .data = .1 .num run execute as @s[scores={kills=90}] run tellraw @a [{"selector":"@s"},{"text":" reached","color":"white"},{"text":" 90 KILLS","color":"yellow"}]
+#execute if score .tmi .data matches 0 if score .mode .data = .1 .num run execute as @s[scores={kills=15}] run tellraw @a [{"selector":"@s"},{"text":" reached","color":"white"},{"text":" 15 KILLS","color":"yellow"}]
+#execute if score .tmi .data matches 0 if score .mode .data = .1 .num run execute as @s[scores={kills=30}] run tellraw @a [{"selector":"@s"},{"text":" reached","color":"white"},{"text":" 30 KILLS","color":"yellow"}]
+#execute if score .tmi .data matches 0 if score .mode .data = .1 .num run execute as @s[scores={kills=45}] run tellraw @a [{"selector":"@s"},{"text":" reached","color":"white"},{"text":" 45 KILLS","color":"yellow"}]
+#execute if score .tmi .data matches 0 if score .mode .data = .1 .num run execute as @s[scores={kills=60}] run tellraw @a [{"selector":"@s"},{"text":" reached","color":"white"},{"text":" 60 KILLS","color":"yellow"}]
+#execute if score .tmi .data matches 0 if score .mode .data = .1 .num run execute as @s[scores={kills=75}] run tellraw @a [{"selector":"@s"},{"text":" reached","color":"white"},{"text":" 75 KILLS","color":"yellow"}]
+#execute if score .tmi .data matches 0 if score .mode .data = .1 .num run execute as @s[scores={kills=90}] run tellraw @a [{"selector":"@s"},{"text":" reached","color":"white"},{"text":" 90 KILLS","color":"yellow"}]
+
+# mod(kills, 15)
+scoreboard players operation @s t = @s kills
+scoreboard players operation @s t %= .15Kills .stats
+
+execute if score .tmi .data matches 0 if score .mode .data = .1 .num if score @s t matches 1 if score @s kills matches 15.. run tellraw @a [{"selector":"@s"},{"text":" reached ","color":"white"},{"score":{"name":"@s","objective":"kills",},"color":"yellow"},{"text":" KIILS","color":"yellow"}]
 
 execute as @a[scores={kill=1..}] at @s run function game:player/kill
 
