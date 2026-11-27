@@ -140,6 +140,20 @@
           "op": "replace"
         }
       ]
+    },
+    {
+      "type": "minecraft:copy_custom_data",
+      "source": {
+        "type": "minecraft:storage",
+        "source": "item_structures"
+      },
+      "ops": [
+        {
+          "source": "export",
+          "target": "structure",
+          "op": "merge"
+        }
+      ]
     }
   ]
 }

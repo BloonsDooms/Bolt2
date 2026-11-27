@@ -1,6 +1,5 @@
 fill ~0.3 ~0.3 ~0.3 ~-0.3 ~-0.3 ~-0.3 air replace minecraft:target
 #particle minecraft:large_smoke ~ ~0.5 ~ 0.2 0.2 0.2 0.1 10 force
-
 #
 function game:id/player
 
