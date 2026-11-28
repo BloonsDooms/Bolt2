@@ -2,3 +2,8 @@ execute positioned ~1 ~ ~ if block ~ ~ ~ #wall_signs[facing=east] run data modif
 execute positioned ~-1 ~ ~ if block ~ ~ ~ #wall_signs[facing=west] run data modify block ~ ~ ~ front_text.messages set value ["","","",""]
 execute positioned ~ ~ ~1 if block ~ ~ ~ #wall_signs[facing=south] run data modify block ~ ~ ~ front_text.messages set value ["","","",""]
 execute positioned ~ ~ ~-1 if block ~ ~ ~ #wall_signs[facing=north] run data modify block ~ ~ ~ front_text.messages set value ["","","",""]
+
+execute positioned ~1 ~ ~ if block ~ ~ ~ #wall_signs[facing=east] run data modify block ~ ~ ~ allow_op_features set value true
+execute positioned ~-1 ~ ~ if block ~ ~ ~ #wall_signs[facing=west] run data modify block ~ ~ ~ allow_op_features set value true
+execute positioned ~ ~ ~1 if block ~ ~ ~ #wall_signs[facing=south] run data modify block ~ ~ ~ allow_op_features set value true
+execute positioned ~ ~ ~-1 if block ~ ~ ~ #wall_signs[facing=north] run data modify block ~ ~ ~ allow_op_features set value true

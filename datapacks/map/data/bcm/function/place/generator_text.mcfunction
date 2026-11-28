@@ -1,4 +1,5 @@
 # default
+data modify block ~ ~ ~ allow_op_features set value true
 data modify block ~ ~ ~ front_text.messages set value [{text:"Item Generator",click_event:{action:"run_command",command:"function bcm:dialog/item_generator"}},"","DEFAULT","SETTINGS"]
 execute if score @s bcm_generator_time matches 45 if score @s bcm_generator_warmup matches 5 run return 1
 
